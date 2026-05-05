@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <property name="LOGS" value="./logs" />
+    
+    <!-- Console Pattern -->
+    <appender name="Console" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} %highlight(%-5level) [%thread] %cyan(%logger{36}) - %msg%n</pattern>
+        </encoder>
+    </appender>
+    
+    <!-- Application Log File (Rolling) -->
+    <appender name="ApplicationFile" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOGS}/application.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n</pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOGS}/archived/application-%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+            <maxFileSize>10MB</maxFileSize>
+        </rollingPolicy>
+    </appender>
+    
+    <!-- Error Log File (Rolling) -->
+    <appender name="ErrorFile" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOGS}/error.log</file>
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>ERROR</level>
+        </filter>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n</pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOGS}/archived/error-%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <maxHistory>60</maxHistory>
+            <maxFileSize>10MB</maxFileSize>
+        </rollingPolicy>
+    </appender>
+    
+    <!-- Test Log File -->
+    <appender name="TestFile" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOGS}/tests.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n</pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOGS}/archived/tests-%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <maxHistory>14</maxHistory>
+            <maxFileSize>50MB</maxFileSize>
+        </rollingPolicy>
+    </appender>
+    
+    <!-- Async Appenders for Performance -->
+    <appender name="AsyncConsole" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="Console" />
+        <queueSize>512</queueSize>
+        <neverBlock>true</neverBlock>
+    </appender>
+    
+    <appender name="AsyncApplicationFile" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="ApplicationFile" />
+        <queueSize>512</queueSize>
+    </appender>
+    
+    <appender name="AsyncErrorFile" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="ErrorFile" />
+        <queueSize>512</queueSize>
+    </appender>
+    
+    <!-- Logger Configurations -->
+    <logger name="com.xfighter.xfighter_api" level="INFO" additivity="false">
+        <appender-ref ref="AsyncConsole" />
+        <appender-ref ref="AsyncApplicationFile" />
+        <appender-ref ref="AsyncErrorFile" />
+    </logger>
+    
+    <!-- Test Logger -->
+    <logger name="TEST" level="INFO" additivity="false">
+        <appender-ref ref="Console" />
+        <appender-ref ref="TestFile" />
+    </logger>
+    
+    <!-- Spring Framework Logger -->
+    <logger name="org.springframework" level="WARN">
+        <appender-ref ref="AsyncConsole" />
+    </logger>
+    
+    <!-- Hibernate Logger -->
+    <logger name="org.hibernate" level="WARN">
+        <appender-ref ref="AsyncConsole" />
+    </logger>
+    
+    <!-- Root Logger -->
+    <root level="INFO">
+        <appender-ref ref="AsyncConsole" />
+        <appender-ref ref="AsyncApplicationFile" />
+        <appender-ref ref="AsyncErrorFile" />
+    </root>
+</configuration>

@@ -1,0 +1,61 @@
+name: jyb_app
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI & Icons
+  cupertino_icons: ^1.0.8
+  google_fonts: ^6.1.0
+
+  # State Management & Routing
+  get: ^4.6.6
+
+  # Image & Assets
+  cached_network_image: ^3.3.0
+  flutter_svg: ^2.0.9
+
+  # Loading Effects
+  skeletonizer: ^1.1.0
+  flutter_map:
+  latlong2:
+  url_launcher:
+  geolocator:
+  permission_handler:
+  flutter_polyline_points:
+  http:
+  # Local Storage
+  shared_preferences: ^2.2.2
+  get_storage: ^2.1.1
+  iconsax: ^0.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: 
+
+flutter:
+  uses-material-design: true
+
+  # Add assets folder
+  #assets:#
+  #  - assets/images/
+   # - assets/icons/
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icons/jyb_icon.jpeg"
+  web:
+    generate: true
+    image_path: "assets/icons/jyb_icon.jpeg"
+    background_color: "#hexcode"
+    theme_color: "#hexcode"
